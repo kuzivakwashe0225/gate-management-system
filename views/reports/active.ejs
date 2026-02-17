@@ -1,0 +1,55 @@
+<%- include('../partials/header', { title: 'Active Visitors' }) %>
+
+    <div class="row mb-3">
+        <div class="col-md-12">
+            <h2><i class="fas fa-users"></i> Active Visitors (Currently Inside)</h2>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-warning">
+                <tr>
+                    <th>Pass Code</th>
+                    <th>Visitor Name</th>
+                    <th>Phone</th>
+                    <th>Gate Entry</th>
+                    <th>Time In</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(visits.length> 0) { %>
+                    <% visits.forEach(visit=> { %>
+                        <tr>
+                            <td><span class="badge bg-dark">
+                                    <%= visit.pass_code %>
+                                </span></td>
+                            <td>
+                                <%= visit.Visitor.full_name %>
+                            </td>
+                            <td>
+                                <%= visit.Visitor.phone %>
+                            </td>
+                            <td>
+                                <%= visit.Gate.name %>
+                            </td>
+                            <td>
+                                <%= new Date(visit.checked_in_at).toLocaleTimeString() %>
+                            </td>
+                            <td>
+                                <a href="/visits/checkout-search?pass_code=<%= visit.pass_code %>"
+                                    class="btn btn-sm btn-success">Check Out</a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="6" class="text-center">No active visitors at the moment.</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('../partials/footer') %>

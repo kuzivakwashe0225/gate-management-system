@@ -1,0 +1,66 @@
+<%- include('partials/header', { title: 'Dashboard' }) %>
+
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <h2>Welcome, <%= user.name %>!</h2>
+            <p class="lead">Select an action below:</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-primary">
+                <div class="card-body text-center">
+                    <i class="fas fa-sign-in-alt fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Check-in Visitor</h5>
+                    <p class="card-text">Register arrival of a visitor.</p>
+                    <a href="/visits/check-in" class="btn btn-primary">Check In</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-success">
+                <div class="card-body text-center">
+                    <i class="fas fa-sign-out-alt fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Check-out Visitor</h5>
+                    <p class="card-text">Process departure of a visitor.</p>
+                    <a href="/visits/check-out" class="btn btn-success">Check Out</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 border-info">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">Visitor Management</h5>
+                    <p class="card-text">Add or search for visitors.</p>
+                    <a href="/visitors" class="btn btn-info text-white">Manage Visitors</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 border-warning">
+                <div class="card-body text-center">
+                    <i class="fas fa-clipboard-list fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Active Visitors</h5>
+                    <p class="card-text">See who is currently on campus.</p>
+                    <a href="/reports/active" class="btn btn-warning text-dark">View Active</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card h-100 border-secondary">
+                <div class="card-body text-center">
+                    <i class="fas fa-file-alt fa-3x text-secondary mb-3"></i>
+                    <h5 class="card-title">Reports</h5>
+                    <p class="card-text">View daily logs and history.</p>
+                    <a href="/reports/daily" class="btn btn-secondary">View Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>

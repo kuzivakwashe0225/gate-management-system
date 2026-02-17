@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Check Out Visitor' }) %>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h3><i class="fas fa-sign-out-alt"></i> Check Out Visitor</h3>
+                </div>
+                <div class="card-body">
+                    <form action="/visits/checkout-search" method="GET">
+                        <div class="mb-3">
+                            <label for="pass_code" class="form-label">Enter Pass Code</label>
+                            <input type="text" name="pass_code" class="form-control form-control-lg"
+                                placeholder="e.g. VIS-123456" required autofocus>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Search Visit</button>
+                        </div>
+                    </form>
+                    <hr>
+                    <div class="d-grid">
+                        <a href="/reports/active" class="btn btn-outline-secondary">Select from Active Visitors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

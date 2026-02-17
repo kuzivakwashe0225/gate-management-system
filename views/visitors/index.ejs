@@ -1,0 +1,71 @@
+<%- include('../partials/header', { title: 'Visitors' }) %>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h2>Visitor Management</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="/visitors/add" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Visitor</a>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="/visitors/search" method="GET" class="d-flex">
+                <input type="text" name="q" class="form-control me-2" placeholder="Search by name, phone, or ID..."
+                    value="<%= typeof query !== 'undefined' ? query : '' %>">
+                <button type="submit" class="btn btn-secondary">Search</button>
+                <% if(typeof query !=='undefined' ) { %>
+                    <a href="/visitors" class="btn btn-outline-secondary ms-2">Reset</a>
+                    <% } %>
+            </form>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Phone</th>
+                    <th>National ID</th>
+                    <th>Company</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if(visitors.length> 0) { %>
+                    <% visitors.forEach(visitor=> { %>
+                        <tr>
+                            <td>
+                                <%= visitor.id %>
+                            </td>
+                            <td>
+                                <%= visitor.full_name %>
+                            </td>
+                            <td>
+                                <%= visitor.phone %>
+                            </td>
+                            <td>
+                                <%= visitor.national_id || '-' %>
+                            </td>
+                            <td>
+                                <%= visitor.company || '-' %>
+                            </td>
+                            <td>
+                                <a href="/visits/check-in?visitor_id=<%= visitor.id %>"
+                                    class="btn btn-sm btn-success">Check In</a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="6" class="text-center">No visitors found.</td>
+                                </tr>
+                                <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <%- include('../partials/footer') %>

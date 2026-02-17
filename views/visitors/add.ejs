@@ -1,0 +1,37 @@
+<%- include('../partials/header', { title: 'Add Visitor' }) %>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3>Add New Visitor</h3>
+                </div>
+                <div class="card-body">
+                    <form action="/visitors" method="POST">
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label">Full Name *</label>
+                            <input type="text" name="full_name" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number *</label>
+                            <input type="text" name="phone" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="national_id" class="form-label">National ID</label>
+                            <input type="text" name="national_id" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="company" class="form-label">Company / Organization</label>
+                            <input type="text" name="company" class="form-control">
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Save Visitor</button>
+                            <a href="/visitors" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>

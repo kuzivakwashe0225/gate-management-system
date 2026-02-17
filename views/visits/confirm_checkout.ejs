@@ -1,0 +1,41 @@
+<%- include('../partials/header', { title: 'Confirm Check Out' }) %>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-success shadow">
+                <div class="card-header bg-success text-white">
+                    <h3>Confirm Check Out</h3>
+                </div>
+                <div class="card-body text-center">
+                    <h4 class="card-title mb-4">Pass Code: <span class="badge bg-dark">
+                            <%= visit.pass_code %>
+                        </span></h4>
+
+                    <ul class="list-group list-group-flush text-start mb-4">
+                        <li class="list-group-item"><strong>Visitor:</strong>
+                            <%= visit.Visitor.full_name %>
+                        </li>
+                        <li class="list-group-item"><strong>Company:</strong>
+                            <%= visit.Visitor.company || '-' %>
+                        </li>
+                        <li class="list-group-item"><strong>Entry Gate:</strong>
+                            <%= visit.Gate.name %>
+                        </li>
+                        <li class="list-group-item"><strong>Check-in Time:</strong>
+                            <%= new Date(visit.checked_in_at).toLocaleString() %>
+                        </li>
+                    </ul>
+
+                    <form action="/visits/checkout-confirm" method="POST">
+                        <input type="hidden" name="visit_id" value="<%= visit.id %>">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Confirm Check Out</button>
+                            <a href="/visits/check-out" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('../partials/footer') %>
